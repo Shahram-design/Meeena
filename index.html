@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- version 3 -->
 <title>Happy New Year, Meena 🐘🦛</title>
 <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +78,15 @@ h1{text-shadow:0 5px 0 #c2306f,0 0 28px #ff8fb8}
 .bucket label{display:flex;gap:10px;margin:10px 0}
 .bucket input{width:20px;height:20px;accent-color:#c2306f;flex:none}
 </style>
+<script>
+window.addEventListener('error',function(e){
+  if(!e.message)return;
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#b00;padding:10px;font:14px monospace';
+  d.textContent='Error: '+e.message+' (line '+e.lineno+')';
+  (document.body||document.documentElement).appendChild(d);
+});
+</script>
 </head>
 <body>
 <div id="moon"></div><div id="city"></div>
@@ -392,17 +402,4 @@ for(let i=0;i<14;i++){const b=document.createElement('i');b.style.height=25+Math
 $('env').onclick=()=>{$('env').nextElementSibling.hidden=false;$('env').hidden=true;show()};
 
 // Plays song.mp3 if you upload it, otherwise the music-box tune
-const song=new Audio('song.mp3');song.loop=true;
-const tune=$('music').onclick;
-let noSong=false;
-const label=on=>$('music').textContent=on?'Stop music 🔇':'Play music 🎵';
-function play(){
-  if(noSong){if(!loop)tune();return}
-  song.play().then(()=>label(true)).catch(()=>{noSong=true;if(!loop)tune()});
-}
-$('music').onclick=()=>{
-  if(loop){tune();return}
-  if(!song.paused){song.pause();label(false);return}
-  play();
-};
-$('
+const song=new Audio('song
