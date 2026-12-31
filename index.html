@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, Meena 🐘🦛</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(#140b2b,#3a1656 50%,#6b2a6e) fixed;color:#fff6e9;font:500 1rem/1.6 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+[hidden]{display:none!important}
+section{max-width:440px;margin:0 auto;padding:36px 20px}
+h1{font:400 clamp(2.8rem,13vw,4.2rem)/1.05 Chewy,cursive;color:#ffc94a;text-shadow:0 5px 0 #a8357a}
+h2{font:400 2rem Chewy,cursive;color:#ff8fb8;margin-bottom:14px}
+button{font:400 1.25rem Chewy,cursive;color:#2b1035;background:#ff8fb8;border:0;border-radius:40px;padding:12px 26px;box-shadow:0 5px 0 #b9477a;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b9477a}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+#gift{font-size:8rem;background:none;box-shadow:none;animation:shake 1.6s infinite}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}}
+.pals{font-size:5rem;margin:20px 0}
+.pals span{display:inline-block;animation:bop 1.4s ease-in-out infinite}
+.pals span+span{animation-delay:.7s}
+@keyframes bop{50%{transform:translateY(-14px) rotate(-8deg)}}
+#clock{display:flex;gap:10px;justify-content:center}
+#clock div{background:#fff6e9;color:#35163f;border-radius:16px;padding:10px 0;width:88px}
+#clock b{display:block;font:400 2.4rem Chewy,cursive}
+.paper{background:#fff6e9;color:#35163f;border-radius:18px;padding:26px 22px;text-align:left;box-shadow:10px 10px 0 #ff8fb8}
+.paper p{margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{font:800 .95rem Nunito,sans-serif;min-height:120px;border-radius:18px;background:#7ee8c7;box-shadow:0 5px 0 #3d9c80;padding:10px}
+.flip.on{background:#ffc94a;box-shadow:0 5px 0 #b98a1f}
+#jar{min-height:90px;margin-bottom:18px;font-size:1.2rem}
+#hugs{font:400 3rem Chewy,cursive;color:#ffc94a}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 6s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+.pola{background:#fff;color:#35163f;padding:8px;transform:rotate(-4deg);font-family:Chewy,cursive}
+.pola:nth-child(2){transform:rotate(4deg)}
+.pola img,.pola div{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:4rem;background:#ffe0ec}
+details{background:#fff6e9;color:#35163f;border-radius:14px;padding:14px;margin-top:12px;text-align:left}
+summary{cursor:pointer;font-weight:800}
+details p{margin-top:8px}
+#no{transition:transform .2s}
+#candles button{font-size:2.6rem;background:none;box-shadow:none;padding:0 14px}
+#scratch{position:relative;background:#fff6e9;color:#35163f;border-radius:18px;min-height:150px;display:grid;place-items:center;padding:20px;font-weight:800;overflow:hidden}
+#foil{position:absolute;inset:0;z-index:1;pointer-events:auto;touch-action:none;cursor:pointer}
+.cert{background:#fff6e9;color:#35163f;border:8px double #ffc94a;border-radius:8px;padding:24px 18px}
+.cert p{margin-top:10px}
+.star{position:fixed;z-index:-1;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.1}}
+.balloon{position:fixed;font-size:2.6rem;bottom:-60px;pointer-events:none;animation:rise 11s linear forwards}
+body{background:linear-gradient(#2a0a2e,#7a1f55 50%,#c2457a) fixed}
+h1,h2{color:#ffd1e1}
+h1{text-shadow:0 5px 0 #c2306f,0 0 28px #ff8fb8}
+.paper,details,.cert,#clock div,#scratch{background:#fff0f5}
+.paper{box-shadow:0 0 30px #ff8fb8aa}
+#love{font-size:7rem;background:none;box-shadow:none;animation:beat 1.1s infinite;filter:drop-shadow(0 0 20px #ff5c93)}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
+#line{min-height:80px;font:400 1.5rem Chewy,cursive}
+.petal{position:fixed;top:-40px;pointer-events:none;animation:fall 8s linear forwards}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.petal,.balloon{display:none}}
+#env{display:block;width:100%;max-width:320px;height:200px;margin:0 auto;position:relative;border-radius:10px;background:linear-gradient(160deg,#f7d9c4,#eab99d);box-shadow:0 18px 30px #0008}
+#env::before{content:"";position:absolute;inset:0 0 40% 0;background:#f2c9ae;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2556a,#8c1029);color:#ffd1d9;font-size:1.6rem;line-height:58px;box-shadow:0 4px 8px #0007}
+#moon{position:fixed;z-index:-1;top:24px;right:24px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf2,#e8dfc4 60%,#c9bd9c);box-shadow:0 0 50px 12px #fff3c855}
+#city{position:fixed;z-index:-1;left:0;right:0;bottom:0;display:flex;align-items:flex-end;height:22vh}
+#city i{flex:1;background:repeating-linear-gradient(#0000 0 9px,#ffd36b55 9px 12px,#0000 12px 18px),#16061c;border-inline:3px solid #16061c}
+.coupon{display:block;width:100%;margin-top:14px;background:#fff0f5;border:3px dashed #c2306f;border-radius:14px}
+.coupon:disabled{color:#35163f;background:#7ee8c7}
+#bar{height:26px;border-radius:20px;background:#fff0f5;overflow:hidden;margin:14px 0 20px}
+#fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fb8,#d1145a);transition:width 2s}
+#arena{position:relative;height:220px;border:2px dashed #ffd1e1;border-radius:18px;margin-top:12px}
+#target{position:absolute;left:40%;top:40%;font-size:2.4rem;background:none;box-shadow:none;padding:0}
+.bucket label{display:flex;gap:10px;margin:10px 0}
+.bucket input{width:20px;height:20px;accent-color:#c2306f;flex:none}
+</style>
+</head>
+<body>
+<div id="moon"></div><div id="city"></div>
+<canvas id="sky"></canvas>
+
+<section id="gate">
+  <h2>Psst… Meena!</h2>
+  <p>Someone who loves you a lot left you a present.</p>
+  <button id="gift" aria-label="Open your present">🎁</button>
+  <p>Tap the gift, Elephant Hippo</p>
+</section>
+
+<main id="party" hidden>
+  <section>
+    <h1>Happy New Year<br>Meena!</h1>
+    <div class="pals" aria-hidden="true"><span>🐘</span><span>🦛</span></div>
+    <p id="when">Counting down to 2027 with you</p>
+    <div id="clock"><div><b id="h">0</b>hours</div><div><b id="m">0</b>mins</div><div><b id="s">0</b>secs</div></div>
+  </section>
+
+  <section>
+    <h2>Hold my heart</h2>
+    <button id="love" aria-label="Tap my heart">❤️</button>
+    <p id="line" aria-live="polite">Tap it, my love</p>
+  </section>
+
+  <section>
+    <button id="env" aria-label="Open the letter"><span>❤</span></button>
+    <div class="paper" hidden>
+      <h2>Dear babes, my baby,</h2>
+      <p>You are not just my bestie. You are so much more than a friend to me.</p>
+      <p>Thank you for every laugh, every silly talk, and every time you stayed by my side. Even a boring day turns nice when you are in it.</p>
+      <p>I may tease you and call you Elephant and Hippo, but you know you are my favourite person to tease.</p>
+      <p>Stay with me in 2027 and all the years after. 💕</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>My wishes for you</h2>
+    <p>Tap each card</p><br>
+    <div class="grid">
+      <button class="flip" data-t="May you smile so much your cheeks hurt">😄 Smiles</button>
+      <button class="flip" data-t="May you stay healthy, strong and full of energy">🌿 Health</button>
+      <button class="flip" data-t="May every dream of yours get one step closer">✨ Dreams</button>
+      <button class="flip" data-t="Unlimited snacks, and you share them with me">🍕 Food</button>
+      <button class="flip" data-t="May your heart stay calm and happy">🕊️ Peace</button>
+      <button class="flip" data-t="More walks, talks and crazy memories together">🤝 Us</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why you are special</h2>
+    <p id="jar">The jar is full of reasons 🫙</p>
+    <button id="pick">Pick a reason</button>
+  </section>
+
+  <section>
+    <h2>Hug machine</h2>
+    <div id="hugs">0</div><p>hugs sent</p><br>
+    <button id="hug">Send a hug 🤗</button>
+  </section>
+
+  <section>
+    <h2>Our photo wall</h2>
+    <div class="grid">
+      <figure class="pola"><img src="photo1.jpg" alt="Our first photo" onerror="this.outerHTML='<div>🐘</div>'"><figcaption>My cutie</figcaption></figure>
+      <figure class="pola"><img src="photo2.jpg" alt="Our second photo" onerror="this.outerHTML='<div>🦛</div>'"><figcaption>My trouble maker</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open when…</h2>
+    <details><summary>you feel sad 🥺</summary><p>Come to me. You don't have to explain anything. I am on your side.</p></details>
+    <details><summary>you miss me 💭</summary><p>Message me right now. I was probably missing you first.</p></details>
+    <details><summary>you are angry with me 😤</summary><p>Sorry, my Hippo. I owe you a treat. Now smile a little.</p></details>
+    <details><summary>you can't sleep 🌙</summary><p>Close your eyes and think of our funniest moment. Sweet dreams, baby.</p></details>
+  </section>
+
+  <section>
+    <h2>My 2027 promises</h2>
+    <div class="paper">
+      <p>🤞 I will listen to your stories, even the long ones.</p>
+      <p>🍫 I will share my snacks (most of them).</p>
+      <p>🫂 I will be there on your good days and bad days.</p>
+      <p>😜 I will never stop calling you Elephant.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="ask">Will you stay with me in 2027?</h2>
+    <button id="yes">Yes 💖</button> <button id="no">No 🙈</button>
+  </section>
+
+  <section>
+    <h2>Make a wish 🎂</h2>
+    <p id="wish">Tap each candle to blow it out</p>
+    <div id="candles"><button aria-label="Candle 1">🕯️</button><button aria-label="Candle 2">🕯️</button><button aria-label="Candle 3">🕯️</button></div>
+    <div style="font-size:7rem;line-height:1">🎂</div>
+  </section>
+
+  <section>
+    <h2>Scratch your fortune</h2>
+    <div id="scratch"><p>2027 fortune: unlimited love, one big treat from me, and a bestie who never leaves 🍰💖</p><canvas id="foil" aria-label="Scratch to reveal"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tiny quiz</h2>
+    <p id="q">Who is the cutest Hippo in the world?</p><br>
+    <div class="grid"><button class="ans">Meena</button><button class="ans">Also Meena</button></div>
+  </section>
+
+  <section>
+    <div class="cert">
+      <h2>Official Bestie Certificate 🏆</h2>
+      <p>This certifies that <b>Meena</b>, also known as Elephant, Hippo, Babes and Baby, is the most special person in my life.</p>
+      <p>Valid: forever. No returns, no exchange.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your gift coupons 🎟️</h2>
+    <p>Tap one to claim it, then send me a screenshot</p>
+    <button class="coupon">🍦 One ice cream treat</button>
+    <button class="coupon">🫂 One very long hug</button>
+    <button class="coupon">🎬 Movie night, you choose</button>
+    <button class="coupon">🏳️ You win one argument</button>
+    <button class="coupon">📞 A late night call, any time</button>
+  </section>
+
+  <section>
+    <h2>Love meter 💘</h2>
+    <p id="meter">How much do I care about you?</p>
+    <div id="bar"><i id="fill"></i></div>
+    <button id="measure">Measure it</button>
+  </section>
+
+  <section>
+    <h2>Catch 10 hearts</h2>
+    <p id="score">Score: 0</p>
+    <div id="arena"><button id="target" aria-label="Catch the heart">💖</button></div>
+  </section>
+
+  <section>
+    <h2>Our 2027 bucket list ✅</h2>
+    <p>Pick the ones we must do together</p>
+    <div class="paper bucket">
+      <label><input type="checkbox"> Watch fireworks or stars together 🌌</label>
+      <label><input type="checkbox"> Have a picnic with your favourite snacks 🧺</label>
+      <label><input type="checkbox"> Cook something new (and hope it's edible) 🍳</label>
+      <label><input type="checkbox"> Take a silly photo every month 📸</label>
+      <label><input type="checkbox"> Visit a place neither of us has seen 🗺️</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Guess my resolution 🤔</h2>
+    <button id="guess">Reveal it</button>
+  </section>
+
+  <section id="finale">
+    <h2>One last thing…</h2>
+    <button id="last">Tap when you're ready 🥹</button>
+    <div class="paper" id="final" hidden>
+      <p>Meena, if this made you smile even once, my New Year has already started well.</p>
+      <p>I don't need a perfect 2027. I just want one with you in it.</p>
+      <p><b>Happy New Year, my Elephant Hippo. You mean the world to me. 🐘❤️🦛</b></p>
+    </div>
+  </section>
+
+  <section>
+    <button id="music">Play music 🎵</button><br><br>
+    <button id="boom">More fireworks 🎆</button>
+    <p style="margin-top:30px">Made with all my love, only for you 🐘❤️🦛</p>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), c=$('sky'), x=c.getContext('2d');
+const colors=['#ffc94a','#ff8fb8','#7ee8c7','#9db8ff','#fff'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let bits=[], running=false;
+function size(){c.width=innerWidth;c.height=innerHeight}
+addEventListener('resize',size);size();
+
+function burst(px,py){
+  bits.push({x:px,y:c.height,ty:py,rocket:true,color:rnd(colors)});
+  if(!running){running=true;draw()}
+}
+function explode(px,py,color){
+  for(let i=0;i<90;i++){
+    const a=Math.random()*Math.PI*2,v=Math.sqrt(Math.random())*5.5;
+    bits.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,fade:.008+Math.random()*.012,color});
+  }
+}
+function draw(){
+  x.globalCompositeOperation='destination-out';
+  x.globalAlpha=.22;x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+  x.globalCompositeOperation='lighter';
+  const now=bits;bits=[];
+  for(const b of now){
+    if(b.rocket){
+      b.y-=9;
+      if(b.y<=b.ty){explode(b.x,b.y,b.color);continue}
+    }else{
+      b.vx*=.97;b.vy=b.vy*.97+.06;b.x+=b.vx;b.y+=b.vy;b.life-=b.fade;
+      if(b.life<=0)continue;
+    }
+    x.globalAlpha=b.rocket?1:b.life*(Math.random()*.4+.6);
+    x.fillStyle=b.color;x.beginPath();x.arc(b.x,b.y,2.4,0,7);x.fill();
+    bits.push(b);
+  }
+  if(bits.length)requestAnimationFrame(draw);
+  else{running=false;x.clearRect(0,0,c.width,c.height)}
+}
+function show(){for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*c.width,Math.random()*c.height*.6),i*280)}
+function heart(){
+  const h=document.createElement('span');
+  h.className='heart';h.textContent=rnd(['💖','💕','✨','🐘','🦛']);
+  h.style.left=Math.random()*95+'%';h.style.fontSize=14+Math.random()*20+'px';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),6000);
+}
+
+const target=new Date(2027,0,1);
+let done=false;
+function tick(){
+  const t=Math.max(0,target-new Date());
+  $('h').textContent=Math.floor(t/36e5);
+  $('m').textContent=Math.floor(t/6e4)%60;
+  $('s').textContent=Math.floor(t/1e3)%60;
+  if(!t&&!done){done=true;$('when').textContent="It's 2027! My first wish is for you 🎉";$('clock').hidden=true;show()}
+}
+
+$('gift').onclick=()=>{
+  $('gate').hidden=true;$('party').hidden=false;
+  tick();setInterval(tick,1000);setInterval(heart,700);show();
+};
+
+document.querySelectorAll('.flip').forEach(b=>{
+  const front=b.textContent;
+  b.onclick=()=>{const on=b.classList.toggle('on');b.textContent=on?b.dataset.t:front};
+});
+
+const reasons=["Your smile fixes my mood 😊","You listen to all my nonsense","You are cute even when you are angry 😤","You know me better than anyone","You make ordinary days special","With you I can be fully myself","You are my Hippo, and there is only one 🦛"];
+let r=0;
+$('pick').onclick=()=>{$('jar').textContent=reasons[r++%reasons.length]};
+
+let n=0;
+$('hug').onclick=()=>{$('hugs').textContent=++n;for(let i=0;i<5;i++)heart()};
+$('boom').onclick=show;
+
+// A small original music-box tune
+let audio,loop,step=0;
+const notes=[523,659,784,659,880,784,659,587,523,659,784,1047,988,784,880,784];
+$('music').onclick=()=>{
+  if(loop){clearInterval(loop);loop=null;$('music').textContent='Play music 🎵';return}
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  audio.resume();
+  $('music').textContent='Stop music 🔇';
+  loop=setInterval(()=>{
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+    o.frequency.value=notes[step++%notes.length];
+    g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.6);
+  },320);
+};
+
+const dodge=['translate(-90px,50px)','translate(40px,70px)','translate(-40px,-60px)','translate(30px,-50px)'];
+let d=0;
+$('no').onclick=()=>{$('no').style.transform=dodge[d++%dodge.length]};
+$('yes').onclick=()=>{$('ask').textContent='Yay! You are stuck with me forever 🥰';$('no').hidden=true;show()};
+
+for(let i=0;i<50;i++){const e=document.createElement('i');e.className='star';e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`;document.body.appendChild(e)}
+
+let out=0;
+document.querySelectorAll('#candles button').forEach(b=>b.onclick=()=>{
+  b.textContent='💨';b.disabled=true;
+  if(++out===3){$('wish').textContent='Wish made! I hope it comes true, baby ✨';show()}
+});
+
+document.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{$('q').textContent='Correct! 100 out of 100 🥇';show()});
+
+const foil=$('foil'),f=foil.getContext('2d');
+function cover(){
+  foil.width=foil.offsetWidth;foil.height=foil.offsetHeight;
+  f.fillStyle='#d9a83a';f.fillRect(0,0,foil.width,foil.height);
+  f.fillStyle='#35163f';f.font='22px Chewy,cursive';f.textAlign='center';
+  f.fillText('Scratch me ✨',foil.width/2,foil.height/2);
+  f.globalCompositeOperation='destination-out';
+}
+foil.onpointermove=foil.onpointerdown=e=>{
+  const r=foil.getBoundingClientRect();
+  f.beginPath();f.arc(e.clientX-r.left,e.clientY-r.top,22,0,7);f.fill();
+};
+$('gift').addEventListener('click',()=>{
+  cover();
+  setInterval(()=>{const b=document.createElement('span');b.className='balloon';b.textContent='🎈';b.style.left=Math.random()*90+'%';document.body.appendChild(b);setTimeout(()=>b.remove(),11000)},2200);
+});
+
+const lines=["You are my favourite hello 🌷","My heart feels at home with you 🏡","Out of everyone, I would pick you again 💞","You are my today and my 2027 🌙","You are my cutest Hippo, always 🦛✨"];
+let li=0,typing;
+$('love').onclick=()=>{
+  const t=[...lines[li++%lines.length]];let i=0;
+  clearInterval(typing);$('line').textContent='';
+  typing=setInterval(()=>{$('line').textContent+=t[i++];if(i>=t.length)clearInterval(typing)},60);
+  for(let k=0;k<6;k++)heart();
+};
+$('gift').addEventListener('click',()=>setInterval(()=>{
+  const e=document.createElement('span');e.className='petal';e.textContent=rnd(['🌸','🌹','🌷']);
+  e.style.left=Math.random()*90+'%';document.body.appendChild(e);setTimeout(()=>e.remove(),8000);
+},900));
+
+for(let i=0;i<14;i++){const b=document.createElement('i');b.style.height=25+Math.random()*75+'%';$('city').appendChild(b)}
+$('env').onclick=()=>{$('env').nextElementSibling.hidden=false;$('env').hidden=true;show()};
+
+// Plays song.mp3 if you upload it, otherwise the music-box tune
+const song=new Audio('song.mp3');song.loop=true;
+const tune=$('music').onclick;
+let noSong=false;
+const label=on=>$('music').textContent=on?'Stop music 🔇':'Play music 🎵';
+function play(){
+  if(noSong){if(!loop)tune();return}
+  song.play().then(()=>label(true)).catch(()=>{noSong=true;if(!loop)tune()});
+}
+$('music').onclick=()=>{
+  if(loop){tune();return}
+  if(!song.paused){song.pause();label(false);return}
+  play();
+};
+$('
